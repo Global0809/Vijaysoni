@@ -1,0 +1,1010 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>VIJAY SONI | Bhajan Boomi</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <!-- Upgraded to Ancient Inscription/Mythological Fonts -->
+    <link href="https://fonts.googleapis.com/css2?family=Cinzel+Decorative:wght@400;700;900&family=Philosopher:ital,wght@0,400;0,700;1,400;1,700&display=swap" rel="stylesheet">
+    <style>
+        :root {
+            --gold: #d4af37;
+            --dark-gold: #aa8529;
+            --bg-stone: #050505;
+            --bg-red: #1a0505;
+            --accent-red: #ff3333;
+            --gradient-red: linear-gradient(to bottom, #ff4b2b, #900000);
+            --holo-blue: #00f3ff;
+        }
+
+        body, html {
+            margin: 0;
+            padding: 0;
+            background-color: var(--bg-stone);
+            color: #e0e0e0;
+            font-family: 'Philosopher', sans-serif;
+            overflow-x: hidden;
+            cursor: none; 
+        }
+
+        /* Applied Ancient Inscription Font */
+        h1, h2, h3, h4, .cinzel { font-family: 'Cinzel Decorative', serif; }
+
+        /* --- Premium Cinematic Overlays --- */
+        .noise-overlay {
+            position: fixed; top: 0; left: 0; width: 100vw; height: 100vh;
+            pointer-events: none; z-index: 9997; opacity: 0.04;
+            background-image: url('data:image/svg+xml;utf8,%3Csvg viewBox="0 0 200 200" xmlns="http://www.w3.org/2000/svg"%3E%3Cfilter id="noiseFilter"%3E%3CfeTurbulence type="fractalNoise" baseFrequency="0.7" numOctaves="3" stitchTiles="stitch"/%3E%3C/filter%3E%3Crect width="100%25" height="100%25" filter="url(%23noiseFilter)"/%3E%3C/svg%3E');
+        }
+        
+        .vignette {
+            position: fixed; inset: 0; pointer-events: none; z-index: 9996;
+            background: radial-gradient(circle at center, transparent 30%, rgba(5,0,0,0.85) 100%);
+        }
+
+        /* --- Custom Progress Bar --- */
+        ::-webkit-scrollbar { width: 0px; }
+        #custom-scrollbar {
+            position: fixed; top: 0; right: 0; width: 6px; height: 100vh;
+            background: rgba(20, 20, 20, 0.8); z-index: 9999;
+            box-shadow: -2px 0 10px rgba(0,0,0,0.5);
+        }
+        #scroll-thumb {
+            width: 100%; height: 0%;
+            background: var(--gradient-red);
+            box-shadow: 0 0 15px var(--accent-red);
+            border-radius: 4px;
+        }
+        #scroll-percent {
+            position: fixed; right: 15px; top: 20px;
+            color: var(--accent-red); font-family: 'Cinzel Decorative', serif;
+            font-size: 1.2rem; font-weight: bold; z-index: 9999;
+            text-shadow: 0 0 10px var(--accent-red);
+            pointer-events: none;
+        }
+
+        /* --- Custom Cursor --- */
+        @keyframes pulse-cursor {
+            0% { transform: translate(-50%, -50%) scale(1); box-shadow: 0 0 15px var(--gold); }
+            50% { transform: translate(-50%, -50%) scale(1.8); box-shadow: 0 0 30px var(--accent-red); background: radial-gradient(circle, rgba(255,51,51,0.9) 0%, transparent 80%); }
+            100% { transform: translate(-50%, -50%) scale(1); box-shadow: 0 0 15px var(--gold); }
+        }
+        #custom-cursor {
+            position: fixed; top: 50vh; left: 50vw; width: 15px; height: 15px;
+            border-radius: 50%;
+            background: radial-gradient(circle, var(--gold) 0%, transparent 80%);
+            mix-blend-mode: screen; pointer-events: none; z-index: 10000;
+            transform: translate(-50%, -50%);
+            transition: width 0.3s, height 0.3s, background 0.3s;
+            box-shadow: 0 0 15px var(--gold);
+        }
+        #custom-cursor.init {
+            animation: pulse-cursor 2s ease-in-out infinite;
+        }
+        #custom-cursor.hovering {
+            width: 70px; height: 70px;
+            background: radial-gradient(circle, rgba(255, 51, 51, 0.8) 0%, transparent 70%);
+            box-shadow: 0 0 50px var(--accent-red);
+        }
+
+        /* --- Sanctum Overlay --- */
+        #sanctum-gate {
+            position: fixed; inset: 0;
+            background: radial-gradient(circle at center, #220000, #000);
+            z-index: 10001; display: flex; flex-direction: column;
+            justify-content: center; align-items: center;
+            transition: opacity 1.5s ease-in-out;
+        }
+
+        .gate-btn {
+            border: 1px solid rgba(255,51,51,0.4); padding: 1.2rem 4rem;
+            text-transform: uppercase; letter-spacing: 8px;
+            color: var(--accent-red); background: rgba(0,0,0,0.6);
+            position: relative; overflow: hidden; transition: all 0.5s;
+            backdrop-filter: blur(8px);
+            box-shadow: inset 0 0 20px rgba(255,51,51,0.1), 0 0 20px rgba(0,0,0,0.8);
+        }
+        .gate-btn::before {
+            content: ''; position: absolute; top: 0; left: -100%; width: 100%; height: 100%;
+            background: linear-gradient(90deg, transparent, rgba(255,51,51,0.4), transparent);
+            transition: left 0.5s;
+        }
+        .gate-btn:hover {
+            border-color: var(--accent-red); color: #fff;
+            box-shadow: 0 0 50px var(--accent-red), inset 0 0 30px var(--accent-red);
+        }
+        .gate-btn:hover::before { left: 100%; }
+
+        /* --- Multi-Parallax Layers & Global Particles --- */
+        #parallax-container { position: fixed; inset: 0; z-index: -2; pointer-events: none; }
+        .p-layer { position: absolute; inset: -10%; width: 120%; height: 120%; background-size: cover; background-position: center; }
+        #layer-nebula { background-image: radial-gradient(circle at 50% 30%, rgba(40, 5, 5, 0.5), transparent 60%); opacity: 0.9; }
+        #layer-stars { background-image: radial-gradient(#d4af37 1px, transparent 1px); background-size: 80px 80px; opacity: 0.35; }
+        #layer-mist { background: repeating-linear-gradient(0deg, transparent, rgba(212, 175, 55, 0.03) 2px, transparent 4px); opacity: 0.6; mix-blend-mode: screen; }
+        #global-particles { position: fixed; inset: 0; width: 100vw; height: 100vh; z-index: -1; pointer-events: none; }
+
+        /* --- Interactive Canvas Backgrounds (Now applied universally) --- */
+        .interactive-canvas { position: absolute; inset: 0; width: 100%; height: 100%; z-index: 0; pointer-events: none; opacity: 0.6; mix-blend-mode: screen; }
+        #celestial-canvas { opacity: 1; pointer-events: auto; } /* Hero is special */
+        
+        .hero-title {
+            font-size: clamp(3rem, 12vw, 9rem);
+            line-height: 1; letter-spacing: 0.15em;
+            background: linear-gradient(to bottom, #fff 20%, #d4af37 80%);
+            -webkit-background-clip: text; color: transparent;
+            text-shadow: 0 0 50px rgba(212, 175, 55, 0.5), 0 10px 30px rgba(0,0,0,0.9);
+            transition: transform 0.1s ease-out, text-shadow 0.1s ease-out;
+            transform-style: preserve-3d;
+            display: inline-block;
+        }
+
+        /* --- Futuristic Cosmic Stats Panel --- */
+        .cyber-stats-panel {
+            background: rgba(5, 5, 5, 0.85);
+            border: 1px solid rgba(255, 51, 51, 0.4);
+            position: relative;
+            box-shadow: inset 0 0 80px rgba(255, 51, 51, 0.15), 0 20px 50px rgba(0,0,0,0.9);
+            border-radius: 20px;
+            overflow: hidden;
+            backdrop-filter: blur(15px);
+        }
+        .cyber-grid-floor {
+            position: absolute; bottom: 0; left: 0; right: 0; height: 180px;
+            background: 
+                linear-gradient(90deg, rgba(255,51,51,0.15) 1px, transparent 1px),
+                linear-gradient(0deg, rgba(255,51,51,0.15) 1px, transparent 1px);
+            background-size: 30px 30px;
+            transform: perspective(600px) rotateX(75deg) translateY(50px);
+            transform-origin: bottom;
+            z-index: 0;
+            animation: gridScan 8s linear infinite;
+        }
+        @keyframes gridScan {
+            0% { background-position: 0 0; }
+            100% { background-position: 0 300px; }
+        }
+        .stat-container { display: flex; align-items: flex-end; justify-content: center; gap: 4rem; height: 380px; padding-bottom: 3rem; position: relative; z-index: 10; flex-wrap: wrap; }
+        .stat-bar-wrapper { display: flex; flex-direction: column; align-items: center; justify-content: flex-end; height: 100%; width: 75px; }
+        .holo-bar { 
+            width: 100%; 
+            background: repeating-linear-gradient(0deg, transparent, transparent 4px, rgba(255,51,51,0.4) 4px, rgba(255,51,51,0.4) 6px), linear-gradient(to top, rgba(255,51,51,0.2), rgba(212,175,55,0.9)); 
+            border: 1px solid var(--gold); border-bottom: none;
+            height: 0%; transition: height 2.5s cubic-bezier(0.19, 1, 0.22, 1);
+            position: relative; box-shadow: 0 0 40px rgba(212, 175, 55, 0.3), inset 0 0 20px rgba(255, 51, 51, 0.5);
+            border-radius: 6px 6px 0 0;
+        }
+        .stat-value { position: absolute; top: -55px; left: 50%; transform: translateX(-50%); color: var(--gold); font-weight: 900; font-size: 1.8rem; opacity: 0; transition: opacity 1s 1.5s; text-shadow: 0 0 20px var(--accent-red); white-space: nowrap;}
+        .holo-bar.active { /* Height set by JS */ }
+        .holo-bar.active .stat-value { opacity: 1; }
+        .stat-label { margin-top: 1.5rem; color: #fff; text-transform: uppercase; letter-spacing: 4px; font-size: 0.9rem; text-align: center; background: rgba(255,51,51,0.25); padding: 6px 14px; border-radius: 6px; border: 1px solid rgba(255,51,51,0.4); box-shadow: 0 5px 15px rgba(0,0,0,0.5);}
+
+        /* --- Organized Social Grid (Futuristic HUD) --- */
+        .social-card-wrapper { perspective: 1200px; z-index: 10; }
+        .social-card {
+            background: rgba(8, 8, 8, 0.85);
+            border: 1px solid rgba(0, 243, 255, 0.3);
+            backdrop-filter: blur(15px);
+            transition: border-color 0.4s, box-shadow 0.4s, transform 0.1s;
+            transform-style: preserve-3d;
+            position: relative; overflow: hidden;
+            clip-path: polygon(20px 0, 100% 0, 100% calc(100% - 20px), calc(100% - 20px) 100%, 0 100%, 0 20px);
+        }
+        .social-card::before {
+            content: ''; position: absolute; top: -50%; left: -50%; width: 200%; height: 200%;
+            background: conic-gradient(transparent, rgba(0, 243, 255, 0.4), transparent 30%);
+            animation: rotateHolo 3.5s linear infinite;
+            pointer-events: none; opacity: 0; transition: opacity 0.3s;
+        }
+        @keyframes rotateHolo { 100% { transform: rotate(360deg); } }
+        .social-card::after {
+            content: ''; position: absolute; inset: 2px; background: rgba(8,8,8,0.95); z-index: -1;
+            clip-path: polygon(19px 0, 100% 0, 100% calc(100% - 19px), calc(100% - 19px) 100%, 0 100%, 0 19px);
+        }
+        .social-card:hover {
+            border-color: var(--holo-blue);
+            box-shadow: 0 15px 50px rgba(0, 243, 255, 0.3);
+        }
+        .social-card:hover::before { opacity: 1; }
+        
+        .social-card > * { transform: translateZ(50px); }
+        .icon-svg { width: 50px; height: 50px; fill: #aaa; transition: all 0.3s; }
+        .social-card-wrapper:hover .icon-svg {
+            fill: var(--holo-blue); filter: drop-shadow(0 0 20px var(--holo-blue)); transform: scale(1.2);
+        }
+        
+        /* Floating Icons & Futuristic Glare */
+        @keyframes float-icon {
+            0%, 100% { transform: translateY(0) translateZ(60px); }
+            50% { transform: translateY(-20px) translateZ(60px); }
+        }
+        .floating-icon { animation: float-icon 4s ease-in-out infinite; }
+        .glare {
+            position: absolute; inset: 0; pointer-events: none; transform: translateZ(0px); 
+            transition: opacity 0.3s; opacity: 0; z-index: 0;
+        }
+        .social-card:hover .glare { opacity: 1; }
+
+        /* --- Animated Gradient Border for Video --- */
+        .video-container {
+            position: relative;
+            padding: 5px;
+            background: linear-gradient(45deg, #ff0000, #d4af37, #ff3333, #00f3ff, #ff0000);
+            background-size: 400%;
+            animation: glowingBorder 8s linear infinite;
+            border-radius: 16px;
+            overflow: hidden;
+            box-shadow: 0 0 60px rgba(255, 51, 51, 0.4);
+            z-index: 10;
+        }
+        @keyframes glowingBorder {
+            0% { background-position: 0% 50%; }
+            50% { background-position: 100% 50%; }
+            100% { background-position: 0% 50%; }
+        }
+        .video-inner {
+            background: #000; border-radius: 12px; overflow: hidden;
+            display: block; position: relative;
+        }
+
+        /* --- AI Oracle (Futuristic Cyber-Divine) --- */
+        .oracle-box { 
+            background: linear-gradient(135deg, rgba(20, 0, 0, 0.95) 0%, rgba(5, 5, 5, 0.98) 100%);
+            border: 1px solid rgba(255, 51, 51, 0.5); 
+            box-shadow: inset 0 0 60px rgba(255, 51, 51, 0.15), 0 20px 40px rgba(0,0,0,0.9); 
+            clip-path: polygon(40px 0, 100% 0, 100% calc(100% - 40px), calc(100% - 40px) 100%, 0 100%, 0 40px);
+            position: relative;
+        }
+        .scanner-line {
+            position: absolute; left: 0; right: 0; height: 3px;
+            background: var(--accent-red);
+            box-shadow: 0 0 30px var(--accent-red), 0 0 60px var(--gold);
+            animation: scan 3s linear infinite;
+            z-index: 20; pointer-events: none; opacity: 0.8;
+        }
+        @keyframes scan {
+            0% { top: 0%; opacity: 0; }
+            10% { opacity: 1; }
+            90% { opacity: 1; }
+            100% { top: 100%; opacity: 0; }
+        }
+        .oracle-input { background: transparent; border-bottom: 2px solid #555; color: #fff; width: 100%; padding: 15px 0; outline: none; transition: border-color 0.3s; font-size: 1.4rem; letter-spacing: 2px;}
+        .oracle-input:focus { border-color: var(--accent-red); box-shadow: 0 10px 10px -10px var(--accent-red); }
+        #oracle-response { min-height: 90px; color: var(--gold); text-shadow: 0 0 15px rgba(212,175,55,0.7); font-style: italic; }
+
+        /* Animations */
+        .fade-in-up { opacity: 0; transform: translateY(40px); transition: all 1.2s cubic-bezier(0.2, 0.8, 0.2, 1); }
+        .fade-in-up.visible { opacity: 1; transform: translateY(0); }
+
+    </style>
+</head>
+<body class="antialiased selection:bg-red-900 selection:text-white">
+
+    <!-- Premium Overlays -->
+    <div class="noise-overlay"></div>
+    <div class="vignette"></div>
+
+    <!-- Custom Cursor & Scrollbar -->
+    <div id="custom-cursor" class="init"></div>
+    <div id="custom-scrollbar"><div id="scroll-thumb"></div></div>
+    <div id="scroll-percent">0%</div>
+
+    <!-- Entry Gate -->
+    <div id="sanctum-gate">
+        <h1 class="cinzel text-5xl md:text-7xl text-white mb-10 tracking-[0.2em] text-center" style="text-shadow: 0 0 40px #ff3333;">Bhajan Boomi</h1>
+        <p class="mb-14 text-gray-400 italic text-center max-w-lg px-4 text-lg">Awaken the sonic ether. Interaction unlocks the divine frequencies.</p>
+        <button class="gate-btn cinzel text-2xl cursor-none" onclick="enterSanctum()" onmouseenter="hoverEffect()" onmouseleave="unhoverEffect()">
+            Commune
+        </button>
+    </div>
+
+    <!-- Multi-Parallax Background & Global Scroll-Reactive Particles -->
+    <div id="parallax-container">
+        <div id="layer-nebula" class="p-layer"></div>
+        <div id="layer-stars" class="p-layer"></div>
+        <div id="layer-mist" class="p-layer"></div>
+    </div>
+    <canvas id="global-particles"></canvas>
+
+    <!-- Main Content Wrapper (Width unbound to allow Hero 100vw) -->
+    <main class="relative z-10 w-full pb-32">
+        
+        <!-- Hero Section -->
+        <section class="h-screen w-full flex flex-col justify-center items-center text-center relative overflow-hidden" id="hero-section">
+            <canvas id="celestial-canvas" class="interactive-canvas"></canvas>
+            
+            <div class="absolute inset-0 flex items-center justify-center pointer-events-none opacity-40 mix-blend-screen">
+                <div class="absolute w-[45vw] h-[45vw] rounded-full border-[1px] border-[var(--gold)] border-dashed animate-[spin_120s_linear_infinite]"></div>
+                <div class="absolute w-[35vw] h-[35vw] rounded-full border-[2px] border-[var(--accent-red)] border-dotted animate-[spin_80s_linear_infinite_reverse] opacity-50"></div>
+                <div class="absolute w-[55vw] h-[55vw] rounded-full border-[1px] border-[var(--holo-blue)] animate-[spin_180s_linear_infinite] opacity-20"></div>
+            </div>
+
+            <div class="relative z-10 pointer-events-none mt-20">
+                <h2 class="cinzel text-sm md:text-2xl text-[var(--accent-red)] tracking-[1em] mb-6 uppercase drop-shadow-[0_0_15px_rgba(255,51,51,0.9)]">The Devotional Ascendant</h2>
+                <h1 id="hero-title-text" class="cinzel hero-title font-black mb-6 pointer-events-auto cursor-none">VIJAY SONI</h1>
+            </div>
+            
+            <div class="absolute bottom-12 left-1/2 transform -translate-x-1/2 flex flex-col items-center animate-bounce opacity-70">
+                <span class="text-[var(--gold)] text-sm tracking-[0.4em] uppercase mb-3 drop-shadow-[0_0_10px_var(--gold)]">Descend</span>
+                <div class="w-px h-20 bg-gradient-to-b from-[var(--gold)] to-transparent"></div>
+            </div>
+        </section>
+
+        <!-- Divine Bio (Now with internal interactive canvas) -->
+        <section class="py-32 relative z-10 max-w-7xl mx-auto px-6 sm:px-16">
+            <div class="max-w-4xl mx-auto text-center bg-black/60 p-12 md:p-20 rounded-2xl border-t-2 border-b-2 border-[var(--gold)] backdrop-blur-md fade-in-up observe-me relative overflow-hidden" style="box-shadow: 0 30px 60px rgba(0,0,0,0.8), inset 0 0 30px rgba(212,175,55,0.1);">
+                <canvas id="bio-canvas" class="interactive-canvas"></canvas>
+                
+                <div class="absolute top-0 left-0 w-8 h-8 border-t-2 border-l-2 border-[var(--accent-red)] -translate-x-2 -translate-y-2"></div>
+                <div class="absolute bottom-0 right-0 w-8 h-8 border-b-2 border-r-2 border-[var(--accent-red)] translate-x-2 translate-y-2"></div>
+
+                <div class="relative z-10 pointer-events-none space-y-10">
+                    <h3 class="cinzel text-4xl md:text-6xl text-white">The <span class="text-[var(--accent-red)]">Celestial</span> Voice</h3>
+                    <div class="w-24 h-1 bg-gradient-to-r from-transparent via-[var(--gold)] to-transparent mx-auto"></div>
+                    
+                    <p class="text-xl md:text-3xl leading-relaxed text-gray-300">
+                        In the boundless cosmos of contemporary devotional soundscapes, there emerges a luminary whose voice resonates with the primordial frequencies of the universe itself. <span class="text-[var(--gold)]">Vijay Soni</span> is a celestial conduit, channeling the divine tapestries of Indian mythology into awe-inspiring sonic odysseys. 
+                    </p>
+                    <p class="text-xl md:text-3xl leading-relaxed text-gray-300">
+                        His vocal timbre possesses the terrifying beauty of Lord Shiva’s <i>Tandava</i>—a cosmic destroyer of earthly anxieties and a benevolent restorer of spiritual equilibrium. Through <i>Bhajan Boomi</i>, he stands as a modern-day <i>Gandharva</i>, a mystical bard whose staggering crescendo commands the heavens to part.
+                    </p>
+                </div>
+            </div>
+        </section>
+
+        <!-- Futuristic Reactive Graph (Now with internal interactive canvas) -->
+        <section class="py-24 relative z-10 max-w-7xl mx-auto px-6 sm:px-16 fade-in-up observe-me">
+            <div class="text-center mb-16 relative z-10">
+                <h3 class="cinzel text-4xl md:text-5xl text-white mb-4">Cosmic <span class="text-[var(--gold)]">Resonance</span> Matrix</h3>
+                <p class="text-[var(--holo-blue)] font-mono text-sm tracking-[0.3em] drop-shadow-[0_0_8px_var(--holo-blue)]">REAL-TIME HOLOGRAPHIC TELEMETRY</p>
+            </div>
+            
+            <div class="cyber-stats-panel max-w-6xl mx-auto p-12 md:p-20 relative overflow-hidden">
+                <canvas id="matrix-canvas" class="interactive-canvas"></canvas>
+                <div class="cyber-grid-floor relative z-0 pointer-events-none"></div>
+                <div class="stat-container relative z-10 pointer-events-none">
+                    <div class="stat-bar-wrapper">
+                        <div class="holo-bar" data-height="85%">
+                            <span class="stat-value cinzel">10M+</span>
+                        </div>
+                        <span class="stat-label cinzel">Streams</span>
+                    </div>
+                    <div class="stat-bar-wrapper">
+                        <div class="holo-bar" data-height="60%">
+                            <span class="stat-value cinzel">500K</span>
+                        </div>
+                        <span class="stat-label cinzel">Devotees</span>
+                    </div>
+                    <div class="stat-bar-wrapper">
+                        <div class="holo-bar" data-height="95%">
+                            <span class="stat-value cinzel">108</span>
+                        </div>
+                        <span class="stat-label cinzel">Bhajans</span>
+                    </div>
+                    <div class="stat-bar-wrapper">
+                        <div class="holo-bar" data-height="40%">
+                            <span class="stat-value cinzel">12</span>
+                        </div>
+                        <span class="stat-label cinzel">Epics</span>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Recent Hits Section (NEW) with internal interactive canvas -->
+        <section class="py-24 relative z-10 max-w-7xl mx-auto px-6 sm:px-16 fade-in-up observe-me mt-10">
+            <div class="relative rounded-3xl overflow-hidden p-10 md:p-16" style="border: 1px solid rgba(255, 51, 51, 0.2); box-shadow: inset 0 0 50px rgba(255, 51, 51, 0.05), 0 30px 60px rgba(0,0,0,0.8); background: rgba(5,5,5,0.7); backdrop-filter: blur(10px);">
+                <canvas id="recent-canvas" class="interactive-canvas"></canvas>
+                
+                <div class="text-center mb-16 relative z-10 pointer-events-none">
+                    <h3 class="cinzel text-4xl md:text-5xl text-white mb-6">Recent <span class="text-[var(--gold)]">Hits</span></h3>
+                    <p class="text-2xl text-gray-400">The latest transmissions from the holy ether.</p>
+                </div>
+
+                <div class="grid grid-cols-1 md:grid-cols-2 gap-10 max-w-5xl mx-auto relative z-10">
+                    <!-- Video 1 -->
+                    <a href="https://youtu.be/Ytdqu-th8Zs?si=OwocePrgs-rhfqzX" target="_blank" class="video-container group cursor-none block" onmouseenter="hoverEffect(); playChime(700)" onmouseleave="unhoverEffect()">
+                        <div class="video-inner">
+                            <img src="https://img.youtube.com/vi/Ytdqu-th8Zs/maxresdefault.jpg" alt="Bhajan Boomi Hit" class="w-full h-auto opacity-80 group-hover:opacity-100 transition-opacity duration-700 transform group-hover:scale-105 ease-out" onerror="this.src='https://img.youtube.com/vi/Ytdqu-th8Zs/hqdefault.jpg'">
+                            <div class="absolute inset-0 flex items-center justify-center pointer-events-none">
+                                <div class="w-20 h-20 bg-[rgba(0,0,0,0.7)] border-2 border-[var(--gold)] rounded-full flex items-center justify-center group-hover:scale-125 transition-transform duration-500 group-hover:bg-[rgba(255,51,51,0.7)] backdrop-blur-sm shadow-[0_0_20px_var(--gold)]">
+                                    <svg class="w-10 h-10 text-white ml-2 drop-shadow-[0_0_10px_white]" fill="currentColor" viewBox="0 0 24 24"><path d="M8 5v14l11-7z"/></svg>
+                                </div>
+                            </div>
+                        </div>
+                    </a>
+                    <!-- Video 2 -->
+                    <a href="https://youtu.be/tvBxYfaddtM?si=RHHE5aWy4YZ282Oo" target="_blank" class="video-container group cursor-none block" onmouseenter="hoverEffect(); playChime(750)" onmouseleave="unhoverEffect()">
+                        <div class="video-inner">
+                            <img src="https://img.youtube.com/vi/tvBxYfaddtM/maxresdefault.jpg" alt="Bhajan Boomi Hit" class="w-full h-auto opacity-80 group-hover:opacity-100 transition-opacity duration-700 transform group-hover:scale-105 ease-out" onerror="this.src='https://img.youtube.com/vi/tvBxYfaddtM/hqdefault.jpg'">
+                            <div class="absolute inset-0 flex items-center justify-center pointer-events-none">
+                                <div class="w-20 h-20 bg-[rgba(0,0,0,0.7)] border-2 border-[var(--gold)] rounded-full flex items-center justify-center group-hover:scale-125 transition-transform duration-500 group-hover:bg-[rgba(255,51,51,0.7)] backdrop-blur-sm shadow-[0_0_20px_var(--gold)]">
+                                    <svg class="w-10 h-10 text-white ml-2 drop-shadow-[0_0_10px_white]" fill="currentColor" viewBox="0 0 24 24"><path d="M8 5v14l11-7z"/></svg>
+                                </div>
+                            </div>
+                        </div>
+                    </a>
+                    <!-- Video 3 -->
+                    <a href="https://youtu.be/2e5gTQqLos4?si=4SQAqbyoKwY4IwZ5" target="_blank" class="video-container group cursor-none block" onmouseenter="hoverEffect(); playChime(800)" onmouseleave="unhoverEffect()">
+                        <div class="video-inner">
+                            <img src="https://img.youtube.com/vi/2e5gTQqLos4/maxresdefault.jpg" alt="Bhajan Boomi Hit" class="w-full h-auto opacity-80 group-hover:opacity-100 transition-opacity duration-700 transform group-hover:scale-105 ease-out" onerror="this.src='https://img.youtube.com/vi/2e5gTQqLos4/hqdefault.jpg'">
+                            <div class="absolute inset-0 flex items-center justify-center pointer-events-none">
+                                <div class="w-20 h-20 bg-[rgba(0,0,0,0.7)] border-2 border-[var(--gold)] rounded-full flex items-center justify-center group-hover:scale-125 transition-transform duration-500 group-hover:bg-[rgba(255,51,51,0.7)] backdrop-blur-sm shadow-[0_0_20px_var(--gold)]">
+                                    <svg class="w-10 h-10 text-white ml-2 drop-shadow-[0_0_10px_white]" fill="currentColor" viewBox="0 0 24 24"><path d="M8 5v14l11-7z"/></svg>
+                                </div>
+                            </div>
+                        </div>
+                    </a>
+                    <!-- Video 4 -->
+                    <a href="https://youtu.be/4mWoQtv48d0?si=IxdLLtAXbwksHWwe" target="_blank" class="video-container group cursor-none block" onmouseenter="hoverEffect(); playChime(850)" onmouseleave="unhoverEffect()">
+                        <div class="video-inner">
+                            <img src="https://img.youtube.com/vi/4mWoQtv48d0/maxresdefault.jpg" alt="Bhajan Boomi Hit" class="w-full h-auto opacity-80 group-hover:opacity-100 transition-opacity duration-700 transform group-hover:scale-105 ease-out" onerror="this.src='https://img.youtube.com/vi/4mWoQtv48d0/hqdefault.jpg'">
+                            <div class="absolute inset-0 flex items-center justify-center pointer-events-none">
+                                <div class="w-20 h-20 bg-[rgba(0,0,0,0.7)] border-2 border-[var(--gold)] rounded-full flex items-center justify-center group-hover:scale-125 transition-transform duration-500 group-hover:bg-[rgba(255,51,51,0.7)] backdrop-blur-sm shadow-[0_0_20px_var(--gold)]">
+                                    <svg class="w-10 h-10 text-white ml-2 drop-shadow-[0_0_10px_white]" fill="currentColor" viewBox="0 0 24 24"><path d="M8 5v14l11-7z"/></svg>
+                                </div>
+                            </div>
+                        </div>
+                    </a>
+                </div>
+            </div>
+        </section>
+
+        <!-- Dedicated Music Video Section (Now with internal interactive canvas) -->
+        <section class="py-24 relative z-10 max-w-7xl mx-auto px-6 sm:px-16 fade-in-up observe-me mt-10">
+            <div class="relative rounded-3xl overflow-hidden p-10 md:p-16" style="border: 1px solid rgba(255, 51, 51, 0.2); box-shadow: inset 0 0 50px rgba(255, 51, 51, 0.05), 0 30px 60px rgba(0,0,0,0.8); background: rgba(5,5,5,0.7); backdrop-filter: blur(10px);">
+                <canvas id="epic-canvas" class="interactive-canvas"></canvas>
+                
+                <div class="text-center mb-16 relative z-10 pointer-events-none">
+                    <h3 class="cinzel text-4xl md:text-6xl text-white mb-6">The <span class="text-[var(--accent-red)]">Visual</span> Epic</h3>
+                    <p class="text-2xl text-gray-400">Behold the manifestation of divine sound.</p>
+                </div>
+                
+                <div class="max-w-5xl mx-auto relative z-10">
+                    <a href="https://youtu.be/972j5rHGaNY?si=FKfcA8Aw25cHWM-s" target="_blank" class="video-container group cursor-none block" onmouseenter="hoverEffect(); playChime(900)" onmouseleave="unhoverEffect()">
+                        <div class="video-inner">
+                            <img src="https://img.youtube.com/vi/972j5rHGaNY/maxresdefault.jpg" alt="Bhajan Boomi Music Video" class="w-full h-auto opacity-80 group-hover:opacity-100 transition-opacity duration-700 transform group-hover:scale-105 ease-out">
+                            <div class="absolute inset-0 flex items-center justify-center pointer-events-none">
+                                <div class="w-28 h-28 bg-[rgba(0,0,0,0.7)] border-2 border-[var(--gold)] rounded-full flex items-center justify-center group-hover:scale-125 transition-transform duration-500 group-hover:bg-[rgba(255,51,51,0.7)] shadow-[0_0_40px_rgba(212,175,55,0.6)] backdrop-blur-sm">
+                                    <svg class="w-14 h-14 text-white ml-2 drop-shadow-[0_0_15px_white]" fill="currentColor" viewBox="0 0 24 24"><path d="M8 5v14l11-7z"/></svg>
+                                </div>
+                            </div>
+                        </div>
+                    </a>
+                </div>
+            </div>
+        </section>
+
+        <!-- AI Oracle Feature (Now with internal interactive canvas) -->
+        <section class="py-24 relative z-10 max-w-7xl mx-auto px-6 sm:px-16 fade-in-up observe-me">
+            <div class="max-w-4xl mx-auto oracle-box p-12 md:p-20 text-center overflow-hidden">
+                <canvas id="oracle-canvas" class="interactive-canvas"></canvas>
+                
+                <div class="scanner-line"></div>
+                <div class="absolute inset-0 bg-[url('data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHdpZHRoPSI4IiBoZWlnaHQ9IjgiPgo8cmVjdCB3aWR0aD0iOCIgaGVpZ2h0PSI4IiBmaWxsPSIjMDAwIiBmaWxsLW9wYWNpdHk9IjAuMSI+PC9yZWN0Pgo8cGF0aCBkPSJNMCAwTDggOFpNOCAwTDAgOFoiIHN0cm9rZT0iI2ZmZiIgc3Ryb2tlLW9wYWNpdHk9IjAuMDUiIHN0cm9rZS13aWR0aD0iMSI+PC9wYXRoPjwvc3ZnPg==')] opacity-40 pointer-events-none"></div>
+                
+                <h3 class="cinzel text-4xl text-white mb-4 relative z-10" style="text-shadow: 0 0 20px rgba(255,51,51,0.6);">Algorithmic Divination</h3>
+                <p class="text-[var(--gold)] text-md uppercase tracking-[0.3em] mb-12 relative z-10 font-mono">SYS.COMMUNE_WITH_ORACLE()</p>
+                
+                <div class="relative z-10">
+                    <input type="text" id="oracle-query" class="oracle-input cursor-none relative z-20" placeholder="Seek guidance from the ether..." onkeypress="handleOracle(event)">
+                    <p id="oracle-response" class="mt-10 text-2xl md:text-3xl cinzel relative z-10"></p>
+                </div>
+            </div>
+        </section>
+
+        <!-- Sacred Archives (HUD Social Links + Interactive Canvas) -->
+        <section class="py-32 relative z-10 max-w-7xl mx-auto px-6 sm:px-16 fade-in-up observe-me mt-10">
+            <div class="relative rounded-3xl overflow-hidden p-10 md:p-16" id="social-section" style="border: 1px solid rgba(0, 243, 255, 0.15); box-shadow: inset 0 0 50px rgba(0, 243, 255, 0.05), 0 30px 60px rgba(0,0,0,0.8); background: rgba(5,5,5,0.6); backdrop-filter: blur(10px);">
+                <canvas id="social-canvas" class="interactive-canvas"></canvas>
+                
+                <div class="text-center mb-16 relative z-10 pointer-events-none">
+                    <h3 class="cinzel text-5xl md:text-6xl text-white mb-6">The Sacred <span class="text-[var(--holo-blue)]" style="text-shadow: 0 0 20px var(--holo-blue);">Archives</span></h3>
+                    <p class="text-2xl text-gray-400">Traverse the holographic portals to his celestial presence.</p>
+                </div>
+
+                <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-8 relative z-10 pointer-events-none">
+                    
+                    <!-- Email -->
+                    <div class="social-card-wrapper pointer-events-auto">
+                        <a href="mailto:bhajanboomi2021@gmail.com" class="social-card flex flex-col items-center text-center p-10 h-full cursor-none" onmouseenter="hoverEffect(); playChime(600)" onmouseleave="unhoverEffect(); resetTilt(this)" onmousemove="tiltEffect(event, this)">
+                            <div class="glare"></div>
+                            <div class="mb-8 p-5 rounded-full bg-black border border-[rgba(0,243,255,0.4)] relative z-10 floating-icon" style="box-shadow: inset 0 0 20px rgba(0,243,255,0.2);">
+                                <svg class="icon-svg" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg"><path d="M20 4H4c-1.1 0-1.99.9-1.99 2L2 18c0 1.1.9 2 2 2h16c1.1 0 2-.9 2-2V6c0-1.1-.9-2-2-2zm0 4l-8 5-8-5V6l8 5 8-5v2z"/></svg>
+                            </div>
+                            <h4 class="cinzel text-2xl text-[var(--holo-blue)] font-bold mb-3 z-10">Email</h4>
+                            <p class="text-md text-gray-400 z-10 relative">Contact Bhajan Boomi.</p>
+                        </a>
+                    </div>
+
+                    <!-- X (Twitter) -->
+                    <div class="social-card-wrapper pointer-events-auto">
+                        <a href="https://x.com/Music1979S" target="_blank" class="social-card flex flex-col items-center text-center p-10 h-full cursor-none" onmouseenter="hoverEffect(); playChime(800)" onmouseleave="unhoverEffect(); resetTilt(this)" onmousemove="tiltEffect(event, this)">
+                            <div class="glare"></div>
+                            <div class="mb-8 p-5 rounded-full bg-black border border-[rgba(0,243,255,0.4)] relative z-10 floating-icon" style="box-shadow: inset 0 0 20px rgba(0,243,255,0.2);">
+                                <svg class="icon-svg" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg"><path d="M18.244 2.25h3.308l-7.227 8.26 8.502 11.24H16.17l-5.214-6.817L4.99 21.75H1.68l7.73-8.835L1.254 2.25H8.08l4.713 6.231zm-1.161 17.52h1.833L7.084 4.126H5.117z"/></svg>
+                            </div>
+                            <h4 class="cinzel text-2xl text-[var(--holo-blue)] font-bold mb-3 z-10">X (Twitter)</h4>
+                            <p class="text-md text-gray-400 z-10 relative">Follow the broadcasts.</p>
+                        </a>
+                    </div>
+
+                    <!-- Instagram -->
+                    <div class="social-card-wrapper pointer-events-auto">
+                        <a href="https://www.instagram.com/vijaysoni1979/" target="_blank" class="social-card flex flex-col items-center text-center p-10 h-full cursor-none" onmouseenter="hoverEffect(); playChime(1000)" onmouseleave="unhoverEffect(); resetTilt(this)" onmousemove="tiltEffect(event, this)">
+                            <div class="glare"></div>
+                            <div class="mb-8 p-5 rounded-full bg-black border border-[rgba(0,243,255,0.4)] relative z-10 floating-icon" style="box-shadow: inset 0 0 20px rgba(0,243,255,0.2);">
+                                <svg class="icon-svg" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg"><path d="M12 2.163c3.204 0 3.584.012 4.85.07 3.252.148 4.771 1.691 4.919 4.919.058 1.265.069 1.645.069 4.849 0 3.205-.012 3.584-.069 4.849-.149 3.225-1.664 4.771-4.919 4.919-1.266.058-1.644.07-4.85.07-3.204 0-3.584-.012-4.849-.07-3.26-.149-4.771-1.699-4.919-4.92-.058-1.265-.07-1.644-.07-4.849 0-3.204.013-3.583.07-4.849.149-3.227 1.664-4.771 4.919-4.919 1.266-.057 1.645-.069 4.849-.069zM12 0C8.741 0 8.333.014 7.053.072 2.695.272.273 2.69.073 7.052.014 8.333 0 8.741 0 12c0 3.259.014 3.668.072 4.948.2 4.358 2.618 6.78 6.98 6.98C8.333 23.986 8.741 24 12 24c3.259 0 3.668-.014 4.948-.072 4.354-.2 6.782-2.618 6.979-6.98.059-1.28.073-1.689.073-4.948 0-3.259-.014-3.667-.072-4.947-.196-4.354-2.617-6.78-6.979-6.98C15.668.014 15.259 0 12 0zm0 5.838a6.162 6.162 0 100 12.324 6.162 6.162 0 000-12.324zM12 16a4 4 0 110-8 4 4 0 010 8zm6.406-11.845a1.44 1.44 0 100 2.881 1.44 1.44 0 000-2.881z"/></svg>
+                            </div>
+                            <h4 class="cinzel text-2xl text-[var(--holo-blue)] font-bold mb-3 z-10">Instagram</h4>
+                            <p class="text-md text-gray-400 z-10 relative">Join the congregation.</p>
+                        </a>
+                    </div>
+
+                    <!-- Facebook -->
+                    <div class="social-card-wrapper pointer-events-auto">
+                        <a href="https://www.facebook.com/vijay.soni.1217727/" target="_blank" class="social-card flex flex-col items-center text-center p-10 h-full cursor-none" onmouseenter="hoverEffect(); playChime(1200)" onmouseleave="unhoverEffect(); resetTilt(this)" onmousemove="tiltEffect(event, this)">
+                            <div class="glare"></div>
+                            <div class="mb-8 p-5 rounded-full bg-black border border-[rgba(0,243,255,0.4)] relative z-10 floating-icon" style="box-shadow: inset 0 0 20px rgba(0,243,255,0.2);">
+                                <svg class="icon-svg" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg"><path d="M22.675 0h-21.35c-.732 0-1.325.593-1.325 1.325v21.351c0 .731.593 1.324 1.325 1.324h11.495v-9.294h-3.128v-3.622h3.128v-2.671c0-3.1 1.893-4.788 4.659-4.788 1.325 0 2.463.099 2.795.143v3.24l-1.918.001c-1.504 0-1.795.715-1.795 1.763v2.313h3.587l-.467 3.622h-3.12v9.293h6.116c.73 0 1.323-.593 1.323-1.325v-21.35c0-.732-.593-1.325-1.325-1.325z"/></svg>
+                            </div>
+                            <h4 class="cinzel text-2xl text-[var(--holo-blue)] font-bold mb-3 z-10">Facebook</h4>
+                            <p class="text-md text-gray-400 z-10 relative">Connect with the community.</p>
+                        </a>
+                    </div>
+
+                </div>
+            </div>
+        </section>
+
+        <!-- Footer -->
+        <footer class="py-20 border-t border-[#333] mt-16 text-center fade-in-up observe-me relative">
+            <div class="absolute inset-0 bg-gradient-to-t from-[var(--bg-red)] to-transparent opacity-20 pointer-events-none"></div>
+            <p class="cinzel text-xl text-gray-500 mb-4 tracking-widest relative z-10">Architected in collaboration with</p>
+            <h2 class="cinzel text-4xl text-[var(--gold)] font-bold tracking-[0.4em] cursor-none inline-block hover:text-[var(--accent-red)] transition-colors relative z-10" style="text-shadow: 0 0 20px rgba(212,175,55,0.4);" onmouseenter="hoverEffect(); playChime(400)" onmouseleave="unhoverEffect()">AICANFEEL</h2>
+        </footer>
+
+    </main>
+
+    <script>
+        // --- 1. Custom Cursor ---
+        const cursor = document.getElementById('custom-cursor');
+        let cursorInitialized = false;
+
+        document.addEventListener('mousemove', (e) => {
+            if (!cursorInitialized) {
+                cursor.classList.remove('init');
+                cursorInitialized = true;
+            }
+            cursor.style.left = e.clientX + 'px';
+            cursor.style.top = e.clientY + 'px';
+        });
+
+        function hoverEffect() { cursor.classList.add('hovering'); }
+        function unhoverEffect() { cursor.classList.remove('hovering'); }
+        document.querySelectorAll('a, button, input').forEach(el => {
+            el.addEventListener('mouseenter', hoverEffect);
+            el.addEventListener('mouseleave', unhoverEffect);
+        });
+
+        // --- 2. Scroll Logic, Parallax & Modulations ---
+        const scrollThumb = document.getElementById('scroll-thumb');
+        const scrollPercent = document.getElementById('scroll-percent');
+        const layerNebula = document.getElementById('layer-nebula');
+        const layerStars = document.getElementById('layer-stars');
+        const layerMist = document.getElementById('layer-mist');
+        let lastScrollYGlobal = window.scrollY; 
+
+        window.addEventListener('scroll', () => {
+            const scrollTop = window.scrollY;
+            const docHeight = document.documentElement.scrollHeight - window.innerHeight;
+            
+            const percentage = Math.min(100, Math.max(0, (scrollTop / docHeight) * 100));
+            scrollThumb.style.height = `${percentage}%`;
+            scrollPercent.innerText = `${Math.round(percentage)}%`;
+
+            layerNebula.style.transform = `translateY(${scrollTop * 0.15}px)`;
+            layerStars.style.transform = `translateY(${scrollTop * 0.4}px)`;
+            layerMist.style.transform = `translateY(${scrollTop * 0.8}px)`;
+
+            if (droneFilter) {
+                const newFreq = 200 + (percentage * 13); 
+                droneFilter.frequency.setValueAtTime(newFreq, audioCtx.currentTime);
+            }
+        });
+
+        // --- 2.5 Global Scroll-Reactive Suspended Particles ---
+        const gCanvas = document.getElementById('global-particles');
+        const gCtx = gCanvas.getContext('2d');
+        let gParticles = [];
+
+        function resizeGlobalCanvas() {
+            gCanvas.width = window.innerWidth;
+            gCanvas.height = window.innerHeight;
+        }
+        window.addEventListener('resize', resizeGlobalCanvas);
+
+        class GlobalParticle {
+            constructor() {
+                this.x = Math.random() * window.innerWidth;
+                this.y = Math.random() * window.innerHeight;
+                this.size = Math.random() * 2.5 + 0.5;
+                this.speedY = (Math.random() - 0.5) * 0.3;
+                this.speedX = (Math.random() - 0.5) * 0.3;
+                this.isOm = Math.random() > 0.85; 
+                this.alpha = Math.random() * 0.5 + 0.1;
+            }
+            update(scrollDelta) {
+                this.y += this.speedY;
+                this.x += this.speedX;
+                this.y -= scrollDelta * (this.size * 0.4);
+
+                if (this.y < -50) this.y = window.innerHeight + 50;
+                if (this.y > window.innerHeight + 50) this.y = -50;
+                if (this.x < -50) this.x = window.innerWidth + 50;
+                if (this.x > window.innerWidth + 50) this.x = -50;
+            }
+            draw() {
+                gCtx.globalAlpha = this.alpha;
+                if (this.isOm) {
+                    gCtx.font = `${this.size * 12}px 'Cinzel Decorative'`;
+                    gCtx.fillStyle = 'rgba(212, 175, 55, 0.8)';
+                    gCtx.shadowBlur = 10;
+                    gCtx.shadowColor = 'rgba(212, 175, 55, 0.5)';
+                    gCtx.fillText("ॐ", this.x, this.y);
+                    gCtx.shadowBlur = 0;
+                } else {
+                    gCtx.beginPath();
+                    gCtx.arc(this.x, this.y, this.size, 0, Math.PI * 2);
+                    gCtx.fillStyle = 'rgba(255, 51, 51, 0.6)';
+                    gCtx.fill();
+                }
+                gCtx.globalAlpha = 1;
+            }
+        }
+
+        function initGlobalParticles() {
+            resizeGlobalCanvas();
+            gParticles = [];
+            for(let i = 0; i < 150; i++) gParticles.push(new GlobalParticle());
+            animateGlobalParticles();
+        }
+
+        function animateGlobalParticles() {
+            gCtx.clearRect(0, 0, window.innerWidth, window.innerHeight);
+            const currentScroll = window.scrollY;
+            const scrollDelta = currentScroll - lastScrollYGlobal;
+            lastScrollYGlobal = currentScroll;
+
+            gParticles.forEach(p => {
+                p.update(scrollDelta);
+                p.draw();
+            });
+            requestAnimationFrame(animateGlobalParticles);
+        }
+        window.addEventListener('load', initGlobalParticles);
+
+        // --- 3. Intersection Observer ---
+        const observer = new IntersectionObserver((entries) => {
+            entries.forEach(entry => {
+                if(entry.isIntersecting) {
+                    entry.target.classList.add('visible');
+                    
+                    if (entry.target.querySelector('.holo-bar')) {
+                        const bars = entry.target.querySelectorAll('.holo-bar');
+                        bars.forEach(bar => {
+                            bar.style.height = bar.getAttribute('data-height');
+                            bar.classList.add('active');
+                        });
+                    }
+                }
+            });
+        }, { threshold: 0.2 });
+        document.querySelectorAll('.observe-me').forEach(el => observer.observe(el));
+
+        // --- 4. 3D Tilt Cards ---
+        function tiltEffect(event, element) {
+            const rect = element.getBoundingClientRect();
+            const x = event.clientX - rect.left;
+            const y = event.clientY - rect.top;
+            const centerX = rect.width / 2;
+            const centerY = rect.height / 2;
+            const rotateX = ((y - centerY) / centerY) * -12; 
+            const rotateY = ((x - centerX) / centerX) * 12;
+            
+            element.style.transform = `rotateX(${rotateX}deg) rotateY(${rotateY}deg)`;
+            
+            const glare = element.querySelector('.glare');
+            if (glare) {
+                glare.style.background = `radial-gradient(circle at ${x}px ${y}px, rgba(0,243,255,0.25), transparent 60%)`;
+            }
+        }
+        function resetTilt(element) {
+            element.style.transform = `rotateX(0deg) rotateY(0deg)`;
+            const glare = element.querySelector('.glare');
+            if(glare) glare.style.background = 'transparent';
+        }
+
+        // --- 4.5 Hero Title Magnetic Tracking ---
+        document.addEventListener('mousemove', (e) => {
+            const heroText = document.getElementById('hero-title-text');
+            if(!heroText) return;
+            if(window.scrollY < window.innerHeight) {
+                const rect = heroText.getBoundingClientRect();
+                const centerX = rect.left + rect.width / 2;
+                const centerY = rect.top + rect.height / 2;
+                const deltaX = (e.clientX - centerX) / 25;
+                const deltaY = (e.clientY - centerY) / 25;
+                
+                heroText.style.transform = `rotateX(${-deltaY}deg) rotateY(${deltaX}deg) translateZ(40px)`;
+                heroText.style.textShadow = `${-deltaX * 2}px ${-deltaY * 2}px 40px rgba(255, 51, 51, 0.9), 0 10px 30px rgba(0,0,0,0.9)`;
+            }
+        });
+
+        // --- 5. Universal Interactive Canvas Factory (Now applied to ALL sections) ---
+        function setupInteractiveCanvas(canvasId, particleCount, omCount, drawCentralOm) {
+            const canvas = document.getElementById(canvasId);
+            if (!canvas) return;
+            const ctx = canvas.getContext('2d');
+            let width, height;
+            let particles = [];
+            let omFloaters = [];
+            const mouse = { x: -1000, y: -1000 };
+
+            document.addEventListener('mousemove', e => {
+                const rect = canvas.getBoundingClientRect();
+                // Ensure mouse interactions only apply when cursor is correctly bound over this specific container
+                if (e.clientX >= rect.left && e.clientX <= rect.right && 
+                    e.clientY >= rect.top && e.clientY <= rect.bottom) {
+                    mouse.x = e.clientX - rect.left; 
+                    mouse.y = e.clientY - rect.top;
+                } else {
+                    mouse.x = -1000; 
+                    mouse.y = -1000;
+                }
+            });
+            document.addEventListener('mouseleave', () => { mouse.x = -1000; mouse.y = -1000; });
+
+            function resize() {
+                width = canvas.parentElement.clientWidth;
+                height = canvas.parentElement.clientHeight;
+                canvas.width = width; canvas.height = height;
+            }
+            window.addEventListener('resize', resize);
+
+            class NodeParticle {
+                constructor() {
+                    this.x = Math.random() * width;
+                    this.y = Math.random() * height;
+                    this.vx = (Math.random() - 0.5) * 0.6;
+                    this.vy = (Math.random() - 0.5) * 0.6;
+                    this.baseRadius = Math.random() * 2 + 1;
+                    this.radius = this.baseRadius;
+                    this.isHovered = false;
+                }
+                update() {
+                    this.x += this.vx; this.y += this.vy;
+                    if (this.x < 0 || this.x > width) this.vx *= -1;
+                    if (this.y < 0 || this.y > height) this.vy *= -1;
+
+                    const dx = this.x - mouse.x;
+                    const dy = this.y - mouse.y;
+                    const dist = Math.sqrt(dx*dx + dy*dy);
+                    
+                    if(dist < 200 && mouse.x > -1000) {
+                        const force = (200 - dist) / 200;
+                        this.x += (dx / dist) * force * 12;
+                        this.y += (dy / dist) * force * 12;
+                        this.radius = this.baseRadius + force * 8;
+                        this.isHovered = true;
+                    } else {
+                        this.radius = this.baseRadius;
+                        this.isHovered = false;
+                    }
+                }
+                draw() {
+                    ctx.beginPath();
+                    ctx.arc(this.x, this.y, this.radius, 0, Math.PI * 2);
+                    ctx.fillStyle = this.isHovered ? 'rgba(255, 51, 51, 1)' : 'rgba(212, 175, 55, 0.95)';
+                    ctx.shadowBlur = this.isHovered ? 30 : 15;
+                    ctx.shadowColor = this.isHovered ? 'rgba(255, 51, 51, 0.9)' : 'rgba(255,51,51,0.6)';
+                    ctx.fill();
+                    ctx.shadowBlur = 0; 
+                }
+            }
+
+            class OmFloater {
+                constructor() {
+                    this.x = Math.random() * width;
+                    this.y = Math.random() * height;
+                    this.vx = (Math.random() - 0.5) * 0.5;
+                    this.vy = (Math.random() - 0.5) * 0.5;
+                    this.size = Math.random() * 12 + 8; 
+                    this.alpha = Math.random() * 0.7 + 0.3;
+                    this.isHolo = Math.random() > 0.5; 
+                }
+                update() {
+                    this.x += this.vx; this.y += this.vy;
+                    if (this.x < -30) this.x = width + 30;
+                    if (this.x > width + 30) this.x = -30;
+                    if (this.y < -30) this.y = height + 30;
+                    if (this.y > height + 30) this.y = -30;
+
+                    const dx = this.x - mouse.x;
+                    const dy = this.y - mouse.y;
+                    const dist = Math.sqrt(dx*dx + dy*dy);
+                    if(dist < 150 && mouse.x > -1000) {
+                        this.x += (dx / dist) * 2.5;
+                        this.y += (dy / dist) * 2.5;
+                    }
+                }
+                draw() {
+                    ctx.font = `${this.size}px 'Cinzel Decorative'`;
+                    const colorRGB = this.isHolo ? '0, 243, 255' : '212, 175, 55';
+                    ctx.fillStyle = `rgba(${colorRGB}, ${this.alpha})`;
+                    ctx.shadowBlur = 15;
+                    ctx.shadowColor = `rgba(${colorRGB}, 0.9)`;
+                    ctx.fillText("ॐ", this.x, this.y);
+                    ctx.shadowBlur = 0;
+                }
+            }
+
+            function init() {
+                resize();
+                particles = [];
+                omFloaters = [];
+                for (let i = 0; i < particleCount; i++) particles.push(new NodeParticle());
+                for (let i = 0; i < omCount; i++) omFloaters.push(new OmFloater());
+                animate();
+            }
+
+            function animate() {
+                ctx.clearRect(0, 0, width, height);
+
+                if (drawCentralOm) {
+                    ctx.fillStyle = 'rgba(255, 51, 51, 0.05)';
+                    ctx.beginPath(); ctx.arc(width/2, height/2, 160, 0, Math.PI*2); ctx.fill();
+                    ctx.font = "200px 'Cinzel Decorative'";
+                    ctx.fillStyle = 'rgba(212, 175, 55, 0.15)';
+                    ctx.textAlign = 'center'; ctx.textBaseline = 'middle';
+                    ctx.fillText("ॐ", width/2, height/2);
+                }
+
+                for (let i = 0; i < omFloaters.length; i++) {
+                    omFloaters[i].update();
+                    omFloaters[i].draw();
+                }
+
+                for (let i = 0; i < particles.length; i++) {
+                    particles[i].update();
+                    particles[i].draw();
+                    
+                    for (let j = i; j < particles.length; j++) {
+                        const dx = particles[i].x - particles[j].x;
+                        const dy = particles[i].y - particles[j].y;
+                        const dist = Math.sqrt(dx*dx + dy*dy);
+                        
+                        if (dist < 120) {
+                            ctx.beginPath();
+                            ctx.strokeStyle = `rgba(212, 175, 55, ${0.9 - dist/120})`;
+                            ctx.lineWidth = 0.6;
+                            ctx.moveTo(particles[i].x, particles[i].y);
+                            ctx.lineTo(particles[j].x, particles[j].y);
+                            ctx.stroke();
+                        }
+                    }
+                    
+                    if (mouse.x > -1000) {
+                        const mDx = particles[i].x - mouse.x;
+                        const mDy = particles[i].y - mouse.y;
+                        const mDist = Math.sqrt(mDx*mDx + mDy*mDy);
+                        if (mDist < 200) {
+                            ctx.beginPath();
+                            ctx.strokeStyle = `rgba(255, 51, 51, ${1 - mDist/200})`;
+                            ctx.lineWidth = 2;
+                            ctx.moveTo(particles[i].x, particles[i].y);
+                            ctx.lineTo(mouse.x, mouse.y);
+                            ctx.stroke();
+                        }
+                    }
+                }
+                requestAnimationFrame(animate);
+            }
+            window.addEventListener('load', init);
+        }
+
+        // Initialize ALL canvases across every section
+        setupInteractiveCanvas('celestial-canvas', 200, 100, true);   // Hero
+        setupInteractiveCanvas('bio-canvas', 80, 30, false);          // Bio Box
+        setupInteractiveCanvas('matrix-canvas', 100, 40, false);      // Stats Matrix
+        setupInteractiveCanvas('recent-canvas', 120, 50, false);      // Recent Hits
+        setupInteractiveCanvas('epic-canvas', 100, 40, false);        // Visual Epic
+        setupInteractiveCanvas('oracle-canvas', 80, 30, false);       // Divination
+        setupInteractiveCanvas('social-canvas', 180, 70, false);      // Social Archives
+
+        // --- 6. AI Oracle Logic ---
+        const oracleAnswers = [
+            "The cosmic rhythm demands patience. Seek within.",
+            "Lord Shiva dances; your inquiry is but a fleeting spark in His eternal flame.",
+            "Vibration precedes form. Change your frequency to find your answer.",
+            "The ancient texts whisper: surrender the outcome, focus only on the action.",
+            "Hanuman leaped across the ocean on faith alone. What holds you back?",
+            "Silence is the most potent mantra. Listen closely."
+        ];
+        
+        function handleOracle(e) {
+            if(e.key === 'Enter') {
+                const input = document.getElementById('oracle-query');
+                const responseEl = document.getElementById('oracle-response');
+                if(!input.value.trim()) return;
+
+                responseEl.style.opacity = '0';
+                setTimeout(() => {
+                    const randomAns = oracleAnswers[Math.floor(Math.random() * oracleAnswers.length)];
+                    responseEl.innerText = `"${randomAns}"`;
+                    responseEl.style.transition = 'opacity 1s';
+                    responseEl.style.opacity = '1';
+                    input.value = '';
+                    if(audioCtx) playChime(300); 
+                }, 500);
+            }
+        }
+
+        // --- 7. Advanced Sound Design ---
+        let audioCtx, droneFilter;
+
+        function enterSanctum() {
+            document.getElementById('sanctum-gate').style.opacity = '0';
+            setTimeout(() => { document.getElementById('sanctum-gate').style.display = 'none'; }, 1500);
+
+            const AudioContext = window.AudioContext || window.webkitAudioContext;
+            audioCtx = new AudioContext();
+            
+            const osc = audioCtx.createOscillator();
+            const gain = audioCtx.createGain();
+            droneFilter = audioCtx.createBiquadFilter();
+
+            osc.type = 'sawtooth';
+            osc.frequency.value = 68.05; 
+
+            droneFilter.type = 'lowpass';
+            droneFilter.frequency.value = 200; 
+
+            gain.gain.setValueAtTime(0, audioCtx.currentTime);
+            gain.gain.linearRampToValueAtTime(0.08, audioCtx.currentTime + 5);
+
+            osc.connect(droneFilter);
+            droneFilter.connect(gain);
+            gain.connect(audioCtx.destination);
+            osc.start();
+
+            playChime(1000); 
+        }
+
+        function playChime(baseFreq = 800) {
+            if (!audioCtx) return;
+            const time = audioCtx.currentTime;
+            const osc = audioCtx.createOscillator();
+            const gain = audioCtx.createGain();
+            const filter = audioCtx.createBiquadFilter();
+
+            osc.type = 'sine';
+            osc.frequency.setValueAtTime(baseFreq + Math.random() * 200, time);
+            
+            filter.type = 'bandpass';
+            filter.frequency.value = 1500;
+
+            gain.gain.setValueAtTime(0, time);
+            gain.gain.linearRampToValueAtTime(0.1, time + 0.02);
+            gain.gain.exponentialRampToValueAtTime(0.001, time + 2);
+
+            osc.connect(filter);
+            filter.connect(gain);
+            gain.connect(audioCtx.destination);
+
+            osc.start(time);
+            osc.stop(time + 2.5);
+        }
+    </script>
+</body>
+</html>
